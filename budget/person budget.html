@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Personal Budget Planner</title>
+</head>
+<body>
+  <h1>Personal Budget Planner</h1>
+  <button onclick="startBudgetPlanner()">Start Planner</button>
+
+  <script>
+    function startBudgetPlanner() {
+      let income = Number(prompt("Enter your monthly income:"));
+      let rent = Number(prompt("Enter your rent expense:"));
+      let groceries = Number(prompt("Enter your groceries expense:"));
+      let transport = Number(prompt("Enter your transport expense:"));
+
+      let totalExpenses = rent + groceries + transport;
+      let remaining = income - totalExpenses;
+      let percentageSpent = (totalExpenses / income) * 100;
+
+      if (totalExpenses > income) {
+        alert("Overspending! Your expenses exceed your income.");
+      } else {
+        alert("Within Budget! Good job managing your expenses.");
+      }
+
+      alert(
+        "Budget Summary:\n" +
+        "Total Income: " + income + "\n" +
+        "Total Expenses: " + totalExpenses + "\n" +
+        "Remaining Balance: " + remaining + "\n" +
+        "Percentage Spent: " + percentageSpent.toFixed(2) + "%"
+      );
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Travel Fare Calculator</title>
+</head>
+<body>
+  <h1>Travel Fare Calculator</h1>
+  <button onclick="calculateFare()">Calculate Fare</button>
+
+  <script>
+    function calculateFare() {
+      let distance = Number(prompt("Enter the travel distance in km:"));
+      let transport = prompt("Enter transport type (Bus / Train / Taxi)");
+
+      let farePerKm;
+
+      switch (transport.toLowerCase()) {
+        case "bus":
+          farePerKm = 3;
+          break;
+        case "train":
+          farePerKm = 5;
+          break;
+        case "taxi":
+          farePerKm = 10;
+          break;
+        default:
+          alert("Invalid transport type!");
+          farePerKm = 0;
+      }
+
+      let totalFare = distance * farePerKm;
+      alert("Total Fare: " + totalFare);
+    }
+  </script>
+</body>
+</html>

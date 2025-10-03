@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini Quiz App</title>
+</head>
+<body>
+  <h1>Mini Quiz App</h1>
+  <button onclick="startQuiz()">Start Quiz</button>
+
+  <script>
+    function startQuiz() {
+      let score = 0;
+
+      let q1 = prompt("Q1: What is the capital of France?\n1. Berlin\n2. Paris\n3. Rome");
+      switch (q1) {
+        case "2":
+          alert("Correct!");
+          score++;
+          break;
+        default:
+          alert("Wrong! The correct answer is Paris.");
+      }
+
+      let q2 = prompt("Q2: Which language is used for web development?\n1. JavaScript\n2. Python\n3. C++");
+      switch (q2) {
+        case "1":
+          alert("Correct!");
+          score++;
+          break;
+        default:
+          alert("Wrong! The correct answer is JavaScript.");
+      }
+
+      let q3 = prompt("Q3: What is 2 + 2?\n1. 5\n2. 4\n3. 6");
+      switch (q3) {
+        case "2":
+          alert("Correct!");
+          score++;
+          break;
+        default:
+          alert("Wrong! The correct answer is 4.");
+      }
+
+      alert("Your Final Score: " + score + "/3");
+    }
+  </script>
+</body>
+</html>

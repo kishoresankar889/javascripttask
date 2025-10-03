@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>Dashboard</h2>
+    <a href="">Profile</a>
+    <a href="">Age</a>
+    <a href="">Greeting</a>
+    <a href="">Calculator</a>
+    <a href="">Quotes</a>
+    <a href="">JSON</a>
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <h1>Student Personal Dashboard</h1>
+      <button onclick="logout()">Logout</button>
+    </div>
+
+    <div class="content">
+
+      <div class="card" id="profile">
+        <h2>Profile Info</h2>
+        <form id="studentForm">
+          <input type="text" id="name" placeholder="Enter Name" required>
+          <input type="number" id="birthYear" placeholder="Enter Birth Year" required>
+          <input type="text" id="city" placeholder="Enter City" required>
+          <button type="button" onclick="saveProfile()">Save Profile</button>
+        </form>
+        <div id="profileOutput"></div>
+      </div>
+
+      <div class="card" id="age">
+        <h2>Age & Eligibility</h2>
+        <button onclick="checkAge()">Check Age</button>
+        <div id="ageOutput"></div>
+      </div>
+
+      <div class="card" id="greeting">
+        <h2>Greeting</h2>
+        <button onclick="showGreeting()">Show Greeting</button>
+        <div id="greetingOutput"></div>
+      </div>
+
+      <div class="card" id="calculator">
+        <h2>Calculator</h2>
+        <input type="number" id="num1" placeholder="First Number">
+        <input type="number" id="num2" placeholder="Second Number">
+        <button onclick="calculate('+')">+</button>
+        <button onclick="calculate('-')">-</button>
+        <button onclick="calculate('*')">*</button>
+        <button onclick="calculate('/')">/</button>
+        <div id="calcOutput"></div>
+      </div>
+
+      <div class="card" id="quote">
+        <h2>Motivational Quote</h2>
+        <button onclick="showQuote()">Show Random Quote</button>
+        <div id="quoteOutput"></div>
+      </div>
+
+      <div class="card" id="json">
+        <h2>Student Info (JSON)</h2>
+        <button onclick="showJSON()">View JSON</button>
+        <pre id="jsonOutput"></pre>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>

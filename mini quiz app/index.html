@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Quiz App</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px;}
+    .hidden { display: none; }
+    form, .quiz, .result { margin-top: 20px; padding: 15px; border: 1px solid #111010; border-radius: 8px; }
+    h2 { color: darkblue; font-family: Georgia, 'Times New Roman', Times, serif;}
+    button { padding: 8px 16px; margin-top: 10px; cursor: pointer; }
+    .error { color: red; }
+    pre { background: #f4f4f4; padding: 10px; }
+    h1{ font-family: Georgia, 'Times New Roman', Times, serif; }
+  </style>
+</head>
+<body>
+
+  <h1>Mini Quiz App</h1>
+  <center>
+    <form id="registrationForm">
+      <h2>Registration</h2>
+      <label>Name: <input type="text" id="name"></label><br><br>
+      <label>Email: <input type="email" id="email"></label><br><br>
+      <label>Age: <input type="number" id="age"></label><br><br>
+      <button type="button" onclick="register()">Register</button>
+      <p id="regError" class="error"></p>
+    </form>
+  </center>
+
+  <div class="quiz hidden" id="quizSection">
+    <h2>Quiz</h2>
+    <form id="quizForm"></form>
+    <button type="button" onclick="submitQuiz()">Submit Answers</button>
+    <p id="loading" class="hidden">Calculating result... Please wait</p>
+  </div>
+
+  <div class="result hidden" id="resultSection">
+    <h2>Result</h2>
+    <p id="score"></p>
+    <p id="percentage"></p>
+    <p id="grade"></p>
+    <h3>JSON Output:</h3>
+    <pre id="jsonOutput"></pre>
+  </div>
+
+  <script>
+    const allQuestions = [
+      { q: "What is 2 + 2?", options: ["4","5","6"], answer: "4" },
+      { q: "Capital of India?", options: ["Delhi","Mumbai","Chennai"], answer: "Delhi" },
+      { q: "HTML stands for?", options: ["HyperText Markup Language","HighText Machine Language","HyperTransfer Markup Language"], answer: "HyperText Markup Language" },
+      { q: "What is the capital of France?", options: ["Berlin","Madrid","Paris"], answer: "Paris" },
+      { q: "Which planet is known as the Red Planet?", options: ["Earth","Mars","Jupiter"], answer: "Mars" },
+      { q: "What is the largest ocean on Earth?", options: ["Atlantic Ocean","Indian Ocean","Pacific Ocean"], answer: "Pacific Ocean" },
+      { q: "Who wrote 'Romeo and Juliet'?", options: ["Charles Dickens","William Shakespeare","Leo Tolstoy"], answer: "William Shakespeare" },
+      { q: "What is the capital of Japan?", options: ["Tokyo","Seoul","Beijing"], answer: "Tokyo" }
+    ];
+
+    let selectedQuestions = [];
+
+      function register() {
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let age = document.getElementById("age").value;
+      let error = document.getElementById("regError");
+
+      if (!name || !email || !age) {
+        error.textContent = "All fields are required!";
+        return;
+      }
+
+      error.textContent = "";
+      document.getElementById("registrationForm").classList.add("hidden");
+      document.getElementById("quizSection").classList.remove("hidden");
+
+      // Shuffle and pick 3 random questions
+      selectedQuestions = allQuestions.sort(() => Math.random() - 0.5).slice(0, 3);
+
+      let quizForm = document.getElementById("quizForm");
+      quizForm.innerHTML = ""; // clear before appending
+      selectedQuestions.forEach((item, index) => {
+        let block = `<p>${index+1}. ${item.q}</p>`;
+        item.options.forEach(opt => {
+          block += `<label><input type="radio" name="q${index}" value="${opt}"> ${opt}</label> `;
+        });
+        quizForm.innerHTML += block + "<br>";
+      });
+    }
+
+    function submitQuiz() {
+      let score = 0;
+      selectedQuestions.forEach((item, index) => {
+        let selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (selected && selected.value === item.answer) {
+          score++;
+        }
+      });
+
+      let percentage = (score / selectedQuestions.length) * 100;
+      let grade = percentage >= 80 ? "A" : percentage >= 60 ? "B" : percentage >= 40 ? "C" : "F";
+
+      document.getElementById("quizSection").classList.add("hidden");
+      document.getElementById("resultSection").classList.remove("hidden");
+
+      document.getElementById("score").textContent = "Score: " + score + "/" + selectedQuestions.length;
+      document.getElementById("percentage").textContent = "Percentage: " + percentage.toFixed(2) + "%";
+      document.getElementById("grade").textContent = "Grade: " + grade;
+
+      let jsonOutput = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        age: document.getElementById("age").value,
+        score: score,
+        total: selectedQuestions.length,
+        percentage: percentage.toFixed(2),
+        grade: grade
+      };
+      document.getElementById("jsonOutput").textContent = JSON.stringify(jsonOutput, null, 2);
+    }
+</script>
+
+</body>
+</html>
